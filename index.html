@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f0f1a, #1a1a2e, #16213e);
+  color: white;
+}
+
+/* INTRO SCREEN */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#intro h1 {
+  font-size: 26px;
+  text-align: center;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+
+/* MAIN CONTENT */
+.container {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* LETTER */
+.letter {
+  background: rgba(255,255,255,0.08);
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  backdrop-filter: blur(6px);
+}
+
+/* BUTTONS */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: white;
+  color: black;
+  position: relative;
+}
+
+/* FINAL SCREEN */
+#final {
+  display: none;
+  margin-top: 30px;
+  font-size: 22px;
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.6);
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<iframe 
+  id="bgMusic"
+  width="0" height="0"
+  src="https://www.youtube.com/embed/igsf0pZlLzM?autoplay=1&loop=1&playlist=igsf0pZlLzM"
+  allow="autoplay">
+</iframe>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>HEY BRAT… LOOK WHAT I MADE FOR YOU ❤️</h1>
+</div>
+
+<!-- HEARTS -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- MAIN CONTENT -->
+<div class="container" id="main">
+
+  <h1>💖 Hey You</h1>
+
+  <p>DON’T CLOSE THIS… JUST READ IT FIRST 💌</p>
+
+  <!-- LOVE LETTER -->
+  <div class="letter">
+    <h2>💌 My Letter</h2>
+    <p>
+      I tried acting normal… but I can’t stop thinking about you.<br><br>
+
+      You’re my favorite distraction and my softest feeling.<br>
+      You’re literally my peace and my problem at the same time 😭❤️<br><br>
+
+      If love had a face, it would look like you.<br>
+      And if I’m honest… I don’t even want to hide it anymore.<br><br>
+
+      You’re not just someone I like… you’re someone I feel.
+    </p>
+  </div>
+
+  <h2>Do you feel the same? 💭</h2>
+
+  <button class="yes" onclick="yes()">YES ❤️</button>
+  <button class="no" id="noBtn">NO 😭</button>
+
+  <div id="final">
+    💖 I knew it 😌❤️<br><br>
+    “So… we’re really doing this huh?”<br>
+    <h3>Welcome to something real 🌸</h3>
+  </div>
+
+</div>
+
+<script>
+// show main after intro
+setTimeout(() => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+}, 3000);
+
+// NO button moves away
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+});
+
+// YES button action
+function yes() {
+  document.getElementById("final").style.display = "block";
+}
+</script>
+
+</body>
+</html>
